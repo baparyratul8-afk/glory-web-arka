@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ==============================================================================
-#  DEV ABIR BR RANK GLORY — Master Web System & Core Automation
-#  Brand: DEV ABIR GLORY | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
+#  DEV ARKA BR RANK GLORY — Master Web System & Core Automation
+#  Brand: DEV ARKA GLORY | Mode: Battle Royale (BR Rank Glory) | Architecture: AIOHTTP Web
 # ==============================================================================
 
 import asyncio
@@ -105,8 +105,8 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin26")
-OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "devloperabir26")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "arkaff991")
+OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "arkaff991")
 GENERATE_BATCH_TIMEOUT = 90.0
 
 # Battle Royale Configuration (Strictly BR Mode)
@@ -199,19 +199,19 @@ def print_colored(text: str, color: str = Colors.WHITE):
 
 
 def print_success(text: str):
-    print_colored(f"[ABIR OK] {text}", Colors.GREEN)
+    print_colored(f"[ARKA OK] {text}", Colors.GREEN)
 
 
 def print_error(text: str):
-    print_colored(f"[ABIR ERR] {text}", Colors.RED)
+    print_colored(f"[ARKA ERR] {text}", Colors.RED)
 
 
 def print_warning(text: str):
-    print_colored(f"[ABIR WARN] {text}", Colors.YELLOW)
+    print_colored(f"[ARKA WARN] {text}", Colors.YELLOW)
 
 
 def print_info(text: str):
-    print_colored(f"[ABIR INFO] {text}", Colors.CYAN)
+    print_colored(f"[ARKA INFO] {text}", Colors.CYAN)
 
 
 # ==================== BOT STATE ====================
@@ -253,7 +253,7 @@ class BotState:
                 self.logs = self.logs[-600:]
             lvl = (level or "info").lower()
             color = Colors.CYAN if lvl == "info" else (Colors.GREEN if lvl in ("success", "ok") else (Colors.RED if lvl == "error" else Colors.YELLOW))
-            print_colored(f"[{t}] [ABIR-{lvl.upper()}] {msg}", color)
+            print_colored(f"[{t}] [ARKA-{lvl.upper()}] {msg}", color)
         except Exception:
             pass
 
@@ -601,8 +601,8 @@ def load_coupons() -> dict:
     with _DATA_LOCK:
         if not os.path.exists(COUPONS_FILE):
             default_coupons = {
-                "ABIR-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-                "ABIR-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+                "ARKA-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+                "ARKA-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
             }
             save_coupons(default_coupons)
             return default_coupons
@@ -2494,7 +2494,7 @@ async def create_four_accounts(
     region: str,
     clan_id: str,
     count: int = 4,
-    password_prefix: str = "ABIR",
+    password_prefix: str = "ARKA",
     owner_username: Optional[str] = None,
     launch_id: Optional[str] = None,
     paid_user: Optional[str] = None,
@@ -2547,7 +2547,7 @@ async def create_four_accounts(
         bot_state.log(msg_s, "info")
 
     try:
-        _prog(f"[DEV ABIR GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[DEV ARKA GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         launch_meta["step"] = 2
         launch_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2688,7 +2688,7 @@ async def create_four_accounts(
                 cache_set(uid_s, entry)
                 br_engine.cache_set(uid_s, entry)
 
-        _prog(f"[LAUNCH] Launching {len(accounts)} DEV ABIR BR Glory bot workers into lobby...")
+        _prog(f"[LAUNCH] Launching {len(accounts)} DEV ARKA BR Glory bot workers into lobby...")
         launched_count = 0
         launched_acc_ids = []
         for i, a in enumerate(accounts):
@@ -2737,7 +2737,7 @@ async def create_four_accounts(
                 launch_meta["refunded"] = count - launched_count
 
         launch_meta["stage_text"] = f"Group ready · {launched_count}/{count} bots live!"
-        _prog(f"[READY] All {launched_count} DEV ABIR BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {launched_count} DEV ARKA BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -2758,7 +2758,7 @@ async def serve_index(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV ARKA GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def serve_dashboard(request):
@@ -2766,7 +2766,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV ARKA GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -2774,7 +2774,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV ARKA GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -2782,11 +2782,12 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>DEV ARKA
+ GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "DEV ABIR GLORY", "version": GenConfig.RELEASE_VER})
+    return aiohttp.web.json_response({"pong": True, "app": "DEV ARKA GLORY", "version": GenConfig.RELEASE_VER})
 
 
 def _resolve_weekly_baseline(ch: dict, cur_t: int, cur_w: int) -> int:
@@ -3058,8 +3059,9 @@ async def api_create_team(request):
             "progress": [],
         }
         _sync_global_creating_flag()
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
-        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} DEV ABIR bots for {region}..."})
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "ARKA", owner_username=owner_clean, launch_id=launch_id))
+        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} DEV ARKA
+ bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
@@ -3363,7 +3365,7 @@ async def api_start_guild(request):
             "progress": [],
         }
         _sync_global_creating_flag()
-        asyncio.create_task(create_four_accounts(region, guild_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
+        asyncio.create_task(create_four_accounts(region, guild_id, count, "ARKA", owner_username=owner_clean, launch_id=launch_id))
         return aiohttp.web.json_response({"ok": True, "credits_left": 999999, "launch_id": launch_id})
 
     # Reserve credits in memory ONLY — actual deduction happens AFTER bots launch successfully
@@ -3391,7 +3393,7 @@ async def api_start_guild(request):
     }
     _sync_global_creating_flag()
     asyncio.create_task(create_four_accounts(
-        region, guild_id, count, "ABIR",
+        region, guild_id, count, "ARKA",
         owner_username=owner_clean,
         launch_id=launch_id,
         paid_user=s["username"],
@@ -4181,7 +4183,7 @@ async def api_clan_reset_baseline(request):
     return aiohttp.web.json_response(data)
 
 
-# Admin & Owner Panel APIs (/admin-panel accepts both Admin26 and devloperabir26)
+# Admin & Owner Panel APIs (/admin-panel accepts both Admin26 and devloperarka26)
 async def api_admin_login(request):
     try:
         body = await request.json()
@@ -4267,7 +4269,7 @@ async def api_admin_create_coupon(request):
         codes = []
         now_t = time.time()
         for _ in range(count):
-            code = "ABIR-" + secrets.token_hex(4).upper()
+            code = "ARKA-" + secrets.token_hex(4).upper()
             coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
             codes.append(code)
         save_coupons(coupons)
@@ -4652,7 +4654,7 @@ async def main():
     site = aiohttp.web.TCPSite(runner, WEB_HOST, WEB_PORT)
     await site.start()
 
-    print_success(f"DEV ABIR GLORY Web Server Online -> http://localhost:{WEB_PORT}")
+    print_success(f"DEV ARKA GLORY Web Server Online -> http://localhost:{WEB_PORT}")
     print_info(f"User Portal      : http://localhost:{WEB_PORT}/")
     print_info(f"Guild Dashboard  : http://localhost:{WEB_PORT}/dashboard")
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
@@ -4757,4 +4759,4 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        print_warning("DEV ABIR GLORY Web System stopped.")
+        print_warning("DEV ARKA GLORY Web System stopped.")
